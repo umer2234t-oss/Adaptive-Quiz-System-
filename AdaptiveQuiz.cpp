@@ -129,22 +129,3 @@ bool check_answer(Question *q, char choice)
 }
 
 
-// MAIN FUNCTION
-int main()
-{
-    Question question[3][5];
-    int used[3][5] = {0};
-
-    initializeQuestions(question);
-
-    int difficulty = 1;
-    int st_choice;
-    int score = 0;
-    int count = 0;
-    int total_questions = 10;
-
-    // Temporary test of display_question()
-    display_question(&question[0][0], 1);
-
-    return 0;
-}
