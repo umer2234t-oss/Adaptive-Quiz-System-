@@ -1,6 +1,8 @@
 
 #include <iostream>
 #include <string>
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 
@@ -17,6 +19,8 @@ void setQuestion(Question *q, string text,
     string op1, string op2, string op3, string op4, char ans);
 
 void initializeQuestions(Question questions[3][5]);
+
+int select_question(int used[3][5], int difficulty);
 
 
 // FUNCTION: Assigns question data using a pointer
@@ -125,4 +129,44 @@ void initializeQuestions(Question questions[3][5])
         "Temporary Hard Question 5",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'A');
+}
+
+
+// FUNCTION: Selects a random unused question
+int select_question(int used[3][5], int difficulty)
+{
+    // Validate difficulty level
+    if (difficulty < 0 || difficulty > 2)
+    {
+        return -1;
+    }
+
+    int available[5];
+    int availableCount = 0;
+
+    // Find all unused questions
+    for (int i = 0; i < 5; i++)
+    {
+        if (used[difficulty][i] == 0)
+        {
+            available[availableCount] = i;
+            availableCount++;
+        }
+    }
+
+    // Check if all questions are already used
+    if (availableCount == 0)
+    {
+        return -1;
+    }
+
+    // Select a random unused question
+    int randomIndex = rand() % availableCount;
+
+    int selectedQuestion = available[randomIndex];
+
+    // Mark selected question as used
+    used[difficulty][selectedQuestion] = 1;
+
+    return selectedQuestion;
 }
