@@ -20,7 +20,13 @@ void setQuestion(Question *q, string text,
 
 void initializeQuestions(Question questions[3][5]);
 
+<<<<<<< HEAD
+void display_question(Question *q, int number);
+
+bool check_answer(Question *q, char choice);
+=======
 int select_question(int used[3][5], int difficulty);
+>>>>>>> main
 
 
 // FUNCTION: Assigns question data using a pointer
@@ -41,97 +47,96 @@ void setQuestion(Question *q, string text,
 // FUNCTION: Initializes 5 questions for each difficulty level
 void initializeQuestions(Question questions[3][5])
 {
-    // =================================
-    // EASY QUESTIONS (Difficulty 0)
-    // =================================
-
-    setQuestion(&questions[0][0],
-        "Temporary Easy Question 1",
+    // EASY QUESTIONS
+    setQuestion(&questions[0][0], "Temporary Easy Question 1",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'A');
 
-    setQuestion(&questions[0][1],
-        "Temporary Easy Question 2",
+    setQuestion(&questions[0][1], "Temporary Easy Question 2",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'B');
 
-    setQuestion(&questions[0][2],
-        "Temporary Easy Question 3",
+    setQuestion(&questions[0][2], "Temporary Easy Question 3",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'C');
 
-    setQuestion(&questions[0][3],
-        "Temporary Easy Question 4",
+    setQuestion(&questions[0][3], "Temporary Easy Question 4",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'D');
 
-    setQuestion(&questions[0][4],
-        "Temporary Easy Question 5",
+    setQuestion(&questions[0][4], "Temporary Easy Question 5",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'A');
 
 
-    // =================================
-    // MEDIUM QUESTIONS (Difficulty 1)
-    // =================================
-
-    setQuestion(&questions[1][0],
-        "Temporary Medium Question 1",
+    // MEDIUM QUESTIONS
+    setQuestion(&questions[1][0], "Temporary Medium Question 1",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'A');
 
-    setQuestion(&questions[1][1],
-        "Temporary Medium Question 2",
+    setQuestion(&questions[1][1], "Temporary Medium Question 2",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'B');
 
-    setQuestion(&questions[1][2],
-        "Temporary Medium Question 3",
+    setQuestion(&questions[1][2], "Temporary Medium Question 3",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'C');
 
-    setQuestion(&questions[1][3],
-        "Temporary Medium Question 4",
+    setQuestion(&questions[1][3], "Temporary Medium Question 4",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'D');
 
-    setQuestion(&questions[1][4],
-        "Temporary Medium Question 5",
+    setQuestion(&questions[1][4], "Temporary Medium Question 5",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'A');
 
 
-    // =================================
-    // HARD QUESTIONS (Difficulty 2)
-    // =================================
-
-    setQuestion(&questions[2][0],
-        "Temporary Hard Question 1",
+    // HARD QUESTIONS
+    setQuestion(&questions[2][0], "Temporary Hard Question 1",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'A');
 
-    setQuestion(&questions[2][1],
-        "Temporary Hard Question 2",
+    setQuestion(&questions[2][1], "Temporary Hard Question 2",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'B');
 
-    setQuestion(&questions[2][2],
-        "Temporary Hard Question 3",
+    setQuestion(&questions[2][2], "Temporary Hard Question 3",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'C');
 
-    setQuestion(&questions[2][3],
-        "Temporary Hard Question 4",
+    setQuestion(&questions[2][3], "Temporary Hard Question 4",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'D');
 
-    setQuestion(&questions[2][4],
-        "Temporary Hard Question 5",
+    setQuestion(&questions[2][4], "Temporary Hard Question 5",
         "Sample Option A", "Sample Option B",
         "Sample Option C", "Sample Option D", 'A');
 }
 
 
+<<<<<<< HEAD
+// FUNCTION: Displays one question and its four options
+void display_question(Question *q, int number)
+{
+    cout << "\n========== QUESTION " << number << " ==========\n";
+
+    cout << q->text << endl;
+
+    cout << "A. " << q->option[0] << endl;
+    cout << "B. " << q->option[1] << endl;
+    cout << "C. " << q->option[2] << endl;
+    cout << "D. " << q->option[3] << endl;
+}
+
+
+// FUNCTION: Checks whether the answer is correct
+bool check_answer(Question *q, char choice)
+{
+    return choice == q->answer;
+}
+
+
+=======
 // FUNCTION: Selects a random unused question
 int select_question(int used[3][5], int difficulty)
 {
@@ -170,3 +175,4 @@ int select_question(int used[3][5], int difficulty)
 
     return selectedQuestion;
 }
+>>>>>>> main
