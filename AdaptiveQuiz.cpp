@@ -1,12 +1,13 @@
 #include <iostream>
 #include <string>
-#include <sstream>
-#include <math.h>
 #include <cstdlib>
-#include<ctime>
+#include <ctime>
 #include <fstream>
+#include <limits>
+
 using namespace std;
-struct  Question 
+
+struct Question
 {
     string text;
     string option[4];
@@ -26,9 +27,7 @@ void setQuestion(Question *q, string text,
 
 void initializeQuestions(Question questions[3][20])
 {
-    // =================================
-    // EASY QUESTIONS (0)
-    // =================================
+    // EASY QUESTIONS
 
     setQuestion(&questions[0][0], "Easy Question 1. Correct answer is A.",
         "Option A", "Option B", "Option C", "Option D", 'A');
@@ -46,9 +45,7 @@ void initializeQuestions(Question questions[3][20])
         "Option A", "Option B", "Option C", "Option D", 'A');
 
 
-    // =================================
-    // MEDIUM QUESTIONS (1)
-    // =================================
+    // MEDIUM QUESTIONS
 
     setQuestion(&questions[1][0], "Medium Question 1. Correct answer is A.",
         "Option A", "Option B", "Option C", "Option D", 'A');
@@ -66,9 +63,7 @@ void initializeQuestions(Question questions[3][20])
         "Option A", "Option B", "Option C", "Option D", 'A');
 
 
-    // =================================
-    // HARD QUESTIONS (2)
-    // =================================
+    // HARD QUESTIONS
 
     setQuestion(&questions[2][0], "Hard Question 1. Correct answer is A.",
         "Option A", "Option B", "Option C", "Option D", 'A');
@@ -85,238 +80,424 @@ void initializeQuestions(Question questions[3][20])
     setQuestion(&questions[2][4], "Hard Question 5. Correct answer is A.",
         "Option A", "Option B", "Option C", "Option D", 'A');
 }
-void star_menu(){
-    cout<<"================================="<<endl;
-     cout<<"1-Start New Quiz"<<endl;
-     cout<<"2-Load Saved Quiz"<<endl;
-     cout<<"3-View current Stats"<<endl;
-     cout<<"4-Add your own question!"<<endl;
-     cout<<"5-Leaderboards"<<endl;// may change
-    }
-    void menu(){
-        cout<<"================================="<<endl;
-     cout<<"1-Resume"<<endl;
-     cout<<"2-Save File"<<endl;
-     cout<<"3-View current Stats"<<endl;
-     cout<<"4-Quit"<<endl;
-     
-    }
-int select_question(int used[3][20],int difficulty){
+
+void star_menu()
+{
+    cout << "\n=================================" << endl;
+    cout << "1 - Start New Quiz" << endl;
+    cout << "2 - Load Saved Quiz" << endl;
+    cout << "3 - View Current Stats" << endl;
+    cout << "4 - Add Your Own Question!" << endl;
+    cout << "5 - Leaderboards" << endl;
+    cout << "=================================" << endl;
+}
+
+void menu()
+{
+    cout << "\n=================================" << endl;
+    cout << "1 - Resume" << endl;
+    cout << "2 - Save File" << endl;
+    cout << "3 - View Current Stats" << endl;
+    cout << "4 - Back" << endl;
+    cout << "=================================" << endl;
+}
+
+int select_question(int used[3][20], int difficulty)
+{
     int index;
-    do {
-    index=rand()%5;
-    } while(used[difficulty][index]==1);
+
+    do
+    {
+        index = rand() % 5;
+    }
+    while (used[difficulty][index] == 1);
 
     return index;
+}
+
+void display_question(Question *q, int number)
+{
+    cout << "\nQ" << number << ". " << q->text << endl;
+
+    cout << "\nA - " << q->option[0] << endl;
+    cout << "B - " << q->option[1] << endl;
+    cout << "C - " << q->option[2] << endl;
+    cout << "D - " << q->option[3] << endl;
+}
+
+bool check_answer(Question *q, char choice)
+{
+    return choice == q->answer;
+}
+void load_file(string &playername,int used[][20],int&difficulty,int&score,int&count,int&asked,int&total_questions,bool startQuiz)
+{ifstream file("savequiz.txt");
+
+            if (file.is_open())
+            {
+                getline(file, playername);
+
+                for (int i = 0; i < 3; i++)
+                {
+                    for (int j = 0; j < 20; j++)
+                    {
+                        file >> used[i][j];
+                    }
+                }
+
+                file >> difficulty;
+                file >> score;
+                file >> count;
+                file >> asked;
+
+                if (file &&
+                    difficulty >= 0 && difficulty <= 2 &&
+                    asked >= 0 && asked <= total_questions)
+                {
+                    cout << "\nWelcome back, " << playername << "!" << endl;
+                    cout << "Your saved quiz has been loaded!" << endl;
+
+                    startQuiz = true;
+                }
+                else
+                {
+                    cout << "Save file is corrupted!" << endl;
+                }
+
+                file.close();
 
 }
-void display_question(Question*q,int number){
-    cout<<"\nQ"<<number<<q->text<<endl;
-    cout<<"\nA- "<<q->option[0]<<endl;
-     cout<<"\nB- "<<q->option[1]<<endl;
-      cout<<"\nC- "<<q->option[2]<<endl;
-       cout<<"\nD- "<<q->option[3]<<endl;
-
+else
+            {
+                cout << "No saved quiz found!" << endl;
+            }
 }
-bool check_answer(Question*q,char choice){
-    if(choice==q->answer){
-        return true;
-    }
-    else {
-        return false;
-    }
 
-}
 int main()
 {
- srand(time(0));
- Question question[3][20];
- int used[3][20]={0};
- initializeQuestions(question);
- int difficulty =1;
- int st_choice;
- int score =0;
- int count=0;
- int total_questions=10;
- star_menu();
- cin>>st_choice; //need to check for characters etc;
- while(st_choice<1||st_choice>5){
-    cout<<"Invalid Choice"<<endl;
-    cin>>st_choice;
- }
- switch (st_choice)
- {
- case 1:
-    {
- 
- cout<<"========ADAPTIVE QUIZ========"<<endl;
-string playername;
-cout<<"Enter Your name";
-cin.ignore(); // git
-getline(cin,playername); //need to add name; }
-cout<<"Welcome"<<endl;
-cout<<"Complete 10 questions "<<endl;
-for(int i=0;i<total_questions;i++){
-    cout<<"Question: "<<i+i<<" of "<<total_questions<<endl;  //error change i+i to i+1;
-    if(difficulty==0){
-        cout<<"Diffciulty : Easy"<<endl;
-    }
-    else if(difficulty==1){
-        cout<<"Difficulty : Medium"<<endl;
-    }
-    else {
-        cout<<"Difficulty : Hard"<<endl;
-    }
-    int question_index = select_question(used, difficulty);
-    used[difficulty][question_index] = 1;
-    Question*current_question =&question[difficulty][question_index];
-    display_question(current_question,i+1);
-    char choice='N';
-    cout<<"\nchoose the right option"<<endl;
-    cin>>choice;
-    while(choice!='A' && choice!='B' && choice!='C' && choice!='D' && choice!='Q')
-{
-    cout << "\nInvalid choice. Please choose again: ";
-    cin >> choice;
-}
- if(choice=='Q'){
-    int p_choice;
-    menu();
-    cin>>p_choice;
-    switch (p_choice)
-    {
-    case 1: { break;
+    srand(time(0));
+
+    Question question[3][20];
+    int used[3][20] = {0};
+
+    initializeQuestions(question);
+
+    string playername;
+
+    int difficulty = 1;
+    int st_choice;
+    int score = 0;
+    int count = 0;
+    int asked = 0;
+int question_index;
+    int total_questions = 10;
+
+    bool startQuiz = false;
   
-    }
-    case 2: { 
-        ofstream file("savequiz.txt");
 
-if(file.is_open())
-{
-    file << playername << endl;
+    // MAIN MENU
 
-    for(int i = 0; i < 3; i++)
+    star_menu();
+
+    cin >> st_choice;
+
+    while (st_choice < 1 || st_choice > 5)
     {
-        for(int j = 0; j < 20; j++)
-        {
-            file << used[i][j] << " ";
-        }
-        file << endl;
+        cout << "Invalid Choice. Try again: ";
+        cin >> st_choice;
     }
 
-    file << difficulty << endl;
-    file << score << endl;
-    file << count << endl;
-    file << i + 1 << endl;
-
-    file.close();
-
-    cout << "Saved successfully!" << endl;
-}
-        
-
-    }
-    break;
-    
-    default:
-        break;
-    }
- }
-
-    else if (check_answer(current_question,choice)){
-        cout<<"\nYour Answer was Correct !";
-        count++;
-        if(difficulty==0){
-score=score+1;
-        }
-        else if(difficulty==1){
-            score=score+2;
-        }
-        else {
-            score=score+3;
-        }
-
-        
-        if(difficulty<2){
-            difficulty++;
-            cout<<"Your diff has increased";
-        }
-        else {
-            cout<<"You already at highest diffculty";
-        }
-    }
-    else {
-        cout<<"Your Answer was wrong";
-        if(difficulty>0){
-            difficulty--;
-            cout<<"Your diff has decreased";
-        }
-        else {
-            cout<<"u already at lowest diffculty";
-        }
-    }
-    cout<<"curren score : "<<score<<endl;
-     cout<<"You got : "<<count<<"/"<<i+1<<" Right"<<endl;
-    
-
-}
-cout << "\n========== QUIZ RESULTS ==========" << endl;
-
-cout << "Player: " << playername << endl;
-cout << "Total Questions: " << total_questions << endl;
-cout << "Correct Answers: " << count << endl;
-cout << "Wrong Answers: " << total_questions-count << endl;
-cout << "Final Score: " << score << " points" << endl;
-
-cout << "==================================" << endl;
-
-}
-break;
-    
-case 2:
-{
-    ifstream file("savequiz.txt");
-
-    if(file.is_open())
+    switch (st_choice)
     {
-        string playername;
+        // START NEW QUIZ
 
-        getline(file, playername);
-
-        for(int i = 0; i < 3; i++)
+        case 1:
         {
-            for(int j = 0; j < 20; j++)
+            cout << "\n======== ADAPTIVE QUIZ ========" << endl;
+
+            cout << "Enter Your Name: ";
+
+            cin.ignore();
+            getline(cin, playername);
+
+            difficulty = 1;
+            score = 0;
+            count = 0;
+            asked = 0;
+            
+
+            startQuiz = true;
+
+            break;
+        }
+
+        // LOAD SAVED QUIZ
+
+        case 2:
+        {
+            ifstream file("savequiz.txt");
+
+            if (file.is_open())
             {
-                file >> used[i][j];
+                getline(file, playername);
+
+                for (int i = 0; i < 3; i++)
+                {
+                    for (int j = 0; j < 20; j++)
+                    {
+                        file >> used[i][j];
+                    }
+                }
+
+                file >> difficulty;
+                file >> score;
+                file >> count;
+                file >> asked;
+                file>>question_index;
+
+                if (file &&
+                    difficulty >= 0 && difficulty <= 2 &&
+                    asked >= 0 && asked <= total_questions)
+                {
+                    cout << "\nWelcome back, " << playername << "!" << endl;
+                    cout << "Your saved quiz has been loaded!" << endl;
+
+                    
+                }
+                else
+                {
+                    cout << "Save file is corrupted!" << endl;
+                }
+
+                file.close();
             }
+            else
+            {
+                cout << "No saved quiz found!" << endl;
+            }
+
+            break;
         }
 
-        file >> difficulty;
-        file >> score;
-        file >> count;
-        
-
-        if(file)
+        default:
         {
-            cout << "Welcome back, " << playername << endl;
-            cout << "Your saved quiz has been loaded!" << endl;
+            cout << "This option is not available yet!" << endl;
+            break;
         }
-        else
-        {
-            cout << "Save file is corrupted!" << endl;
-        }
-
-        file.close();
     }
-    else
+
+
+    // SHARED QUIZ LOOP
+
+    if (startQuiz)
     {
-        cout << "No saved quiz found!" << endl;
+        cout << "\nWelcome " << playername << "!" << endl;
+        cout << "Complete 10 questions!" << endl;
+
+        while (asked < total_questions)
+        {
+            cout << "\nQuestion: " << asked + 1
+                 << " of " << total_questions << endl;
+
+            if (difficulty == 0)
+            {
+                cout << "Difficulty: Easy" << endl;
+            }
+            else if (difficulty == 1)
+            {
+                cout << "Difficulty: Medium" << endl;
+            }
+            else
+            {
+                cout << "Difficulty: Hard" << endl;
+            }
+            
+
+    
+
+            used[difficulty][question_index] = 1;
+
+            Question *current_question =
+                &question[difficulty][question_index];
+
+            display_question(current_question, asked + 1);
+
+            char choice;
+
+            cout << "\nChoose the right option (A/B/C/D) or Q to pause: ";
+            cin >> choice;
+
+            // VALIDATE ANSWER
+
+            while (choice != 'A' && choice != 'B' &&
+                   choice != 'C' && choice != 'D' &&
+                   choice != 'Q')
+            {
+                cout << "Invalid choice. Try again: ";
+                cin >> choice;
+            }
+
+            // PAUSE MENU
+
+            if (choice == 'Q')
+            {
+                used[difficulty][question_index] = 0;
+
+                int p_choice;
+
+                menu();
+                cin >> p_choice;
+
+                switch (p_choice)
+                {
+                    // RESUME
+
+                    case 1:
+                    {
+                        continue;
+                    }
+
+                    // SAVE FILE
+
+                    case 2:
+                    {
+                        ofstream file("savequiz.txt");
+
+                        if (file.is_open())
+                        {
+                            file << playername << endl;
+
+                            for (int i = 0; i < 3; i++)
+                            {
+                                for (int j = 0; j < 20; j++)
+                                {
+                                    file << used[i][j] << " ";
+                                }
+
+                                file << endl;
+                            }
+
+                            file << difficulty << endl;
+                            file << score << endl;
+                            file << count << endl;
+                            file << asked << endl;
+                            file<<question_index;
+                            
+
+                            file.close();
+
+                            cout << "Game saved successfully!" << endl;
+                        }
+                        else
+                        {
+                            cout << "Error saving file!" << endl;
+                        }
+
+                      break;  
+                    }
+                    
+
+                    // VIEW STATS
+
+                    case 3:
+                    {
+                        cout << "\nCurrent Score: " << score << endl;
+                        cout << "Correct Answers: " << count << endl;
+                        cout << "Questions Attempted: " << asked << endl;
+
+                        continue;
+                    }
+
+                    // QUIT
+
+                    case 4:
+                    {
+                        cout << "Exiting quiz..." << endl;
+                        return 0;
+                    }
+
+                    default:
+                    {
+                        cout << "Invalid choice!" << endl;
+                        continue;
+                    }
+                }
+            }
+
+
+            }
+        
+            
+
+
+            if (check_answer(current_question, choice))
+            {
+                cout << "\nYour Answer Was Correct!" << endl;
+
+                count++;
+
+                if (difficulty == 0)
+                {
+                    score += 1;
+                }
+                else if (difficulty == 1)
+                {
+                    score += 2;
+                }
+                else
+                {
+                    score += 3;
+                }
+
+                if (difficulty < 2)
+                {
+                    difficulty++;
+                    cout << "Your difficulty has increased!" << endl;
+                }
+                else
+                {
+                    cout << "You are already at the highest difficulty!" << endl;
+                }
+            }
+            else
+            {
+                cout << "\nYour Answer Was Wrong!" << endl;
+
+                if (difficulty > 0)
+                {
+                    difficulty--;
+                    cout << "Your difficulty has decreased!" << endl;
+                }
+                else
+                {
+                    cout << "You are already at the lowest difficulty!" << endl;
+                }
+            }
+
+            asked++;
+
+            cout << "\nCurrent Score: " << score << endl;
+            cout << "Correct Answers: " << count
+                 << "/" << asked << endl;
+        }
+
+
+        // FINAL RESULTS
+
+        cout << "\n========== QUIZ RESULTS ==========" << endl;
+
+        cout << "Player: " << playername << endl;
+        cout << "Total Questions: " << total_questions << endl;
+        cout << "Correct Answers: " << count << endl;
+        cout << "Wrong Answers: " << total_questions - count << endl;
+        cout << "Final Score: " << score << " points" << endl;
+
+        cout << "==================================" << endl;
     }
 
-    break;
-}
- }
- 
 
+
+    int t;
+    cout<<"testing";
+    cin>>t;
     return 0;
 }
