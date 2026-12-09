@@ -273,9 +273,50 @@ cout << "==================================" << endl;
 }
 break;
     
+case 2:
+{
+    ifstream file("savequiz.txt");
 
+    if(file.is_open())
+    {
+        string playername;
+
+        getline(file, playername);
+
+        for(int i = 0; i < 3; i++)
+        {
+            for(int j = 0; j < 20; j++)
+            {
+                file >> used[i][j];
+            }
+        }
+
+        file >> difficulty;
+        file >> score;
+        file >> count;
+        
+
+        if(file)
+        {
+            cout << "Welcome back, " << playername << endl;
+            cout << "Your saved quiz has been loaded!" << endl;
+        }
+        else
+        {
+            cout << "Save file is corrupted!" << endl;
+        }
+
+        file.close();
+    }
+    else
+    {
+        cout << "No saved quiz found!" << endl;
+    }
+
+    break;
+}
  }
  
 
     return 0;
-} 
+}
