@@ -192,7 +192,7 @@ int question_index;
     int total_questions = 10;
 
     bool startQuiz = false;
-  
+    bool load=false;
 
     // MAIN MENU
 
@@ -261,7 +261,8 @@ int question_index;
                     cout << "\nWelcome back, " << playername << "!" << endl;
                     cout << "Your saved quiz has been loaded!" << endl;
 
-                    
+                    startQuiz = true;
+                    load=true;
                 }
                 else
                 {
@@ -312,7 +313,11 @@ int question_index;
             }
             
 
-    
+      if(load==false){
+             question_index = select_question(used, difficulty);}
+             else {
+                load=false;
+             }
 
             used[difficulty][question_index] = 1;
 
@@ -423,6 +428,12 @@ int question_index;
                 }
             }
 
+
+            // CHECK ANSWER
+            // if choice is Q then ask again
+            if (choice=='Q'){
+                display_question(current_question, asked + 1);
+                cin>>choice;
 
             }
         
